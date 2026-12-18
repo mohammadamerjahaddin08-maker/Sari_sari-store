@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Sari-Sari Store</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+  body{font-family:'Segoe UI',Tahoma,sans-serif;background:#fef6e4;margin:0;padding-bottom:84px;}
+  .store-banner{background:repeating-linear-gradient(90deg,#f59e0b 0 24px,#dc2626 24px 48px,#16a34a 48px 72px,#0ea5e9 72px 96px);padding:5px 0;}
+  .store-header{background:linear-gradient(180deg,#fff,#fff8ec);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #8b5a2b;position:sticky;top:0;z-index:900;}
+  .store-brand{display:flex;align-items:center;gap:12px;}
+  .icon-wrap{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#dc2626);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.5rem;transform:rotate(-4deg);}
+  .store-brand h1{font-size:1.05rem;font-weight:800;margin:0;color:#6b4420;}
+  .store-brand small{color:#6b7280;font-size:.72rem;}
+  .user-chip{background:linear-gradient(135deg,#8b5a2b,#6b4420);color:#fff;padding:7px 14px;border-radius:20px;font-size:.78rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;}
+  .user-chip i{color:#fbbf24;}
+  .app-main{padding:18px;max-width:1280px;margin:0 auto;}
+  .page-title-bar{margin-bottom:18px;}
+  .page-title-bar h2{color:#6b4420;font-weight:800;font-size:1.3rem;margin:0;display:flex;align-items:center;gap:8px;}
+  .page-title-bar h2 i{color:#f59e0b;}
+  .page-title-bar p{color:#6b7280;font-size:.83rem;margin:4px 0 0;}
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;}
+  .stat-tile-sari{background:#fff;border-radius:14px;padding:18px 16px;border-left:5px solid #f59e0b;box-shadow:0 2px 10px rgba(139,90,43,.08);}
+  .stat-tile-sari.t-green{border-left-color:#16a34a;}
+  .stat-tile-sari.t-blue{border-left-color:#0ea5e9;}
+  .stat-tile-sari.t-red{border-left-color:#dc2626;}
+  .stat-tile-sari.t-purple{border-left-color:#9333ea;}
+  .stat-tile-sari i{font-size:1.3rem;color:#f59e0b;margin-bottom:6px;}
+  .stat-tile-sari.t-green i{color:#16a34a;}
+  .stat-tile-sari.t-blue i{color:#0ea5e9;}
+  .stat-tile-sari.t-red i{color:#dc2626;}
+  .stat-tile-sari.t-purple i{color:#9333ea;}
+  .stat-tile-sari h3{font-size:1.6rem;font-weight:800;color:#6b4420;margin:0;}
+  .stat-tile-sari p{color:#6b7280;font-size:.72rem;margin:4px 0 0;text-transform:uppercase;letter-spacing:.6px;font-weight:600;}
+  .card-sari{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 12px rgba(139,90,43,.08);border:1px solid #f5ede0;margin-bottom:16px;}
+  .card-sari h4{color:#6b4420;font-size:.98rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:2px dashed #fde68a;}
+  .card-sari h4 i{color:#f59e0b;}
+  .sari-table{width:100%;font-size:.83rem;border-collapse:collapse;}
+  .sari-table thead th{background:#fff7ed;color:#6b4420;padding:10px 12px;text-align:left;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #fde68a;}
+  .sari-table tbody td{padding:10px 12px;border-bottom:1px solid #f5ede0;}
+  .tbl-scroll{overflow-x:auto;}
+  .stock-pill{padding:3px 10px;border-radius:12px;font-size:.72rem;font-weight:700;}
+  .stock-ok{background:#dcfce7;color:#15803d;}
+  .stock-low{background:#fef3c7;color:#b45309;}
+  .stock-out{background:#fee2e2;color:#b91c1c;}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid #8b5a2b;display:flex;justify-content:space-around;padding:8px 4px;z-index:1000;overflow-x:auto;}
+  .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;min-width:68px;border-radius:12px;color:#6b7280;text-decoration:none;font-size:.65rem;font-weight:700;white-space:nowrap;}
+  .bottom-nav a i{font-size:1.15rem;}
+  .bottom-nav a.active{color:#fff;background:linear-gradient(135deg,#f59e0b,#dc2626);}
+  @media(max-width:768px){.bottom-nav a{min-width:58px;padding:6px 6px;font-size:.6rem;}}
+</style>
+</head>
+<body>
+
+<div class="store-banner"></div>
+<header class="store-header">
+  <div class="store-brand">
+    <div class="icon-wrap"><i class="fa-solid fa-store"></i></div>
+    <div><h1>Sari-Sari Store</h1><small>Walled City · Jolo, Sulu</small></div>
+  </div>
+  <span class="user-chip"><i class="fa-solid fa-user"></i> Aling Nena (Owner)</span>
+</header>
+
+<main class="app-main">
+  <div class="page-title-bar">
+    <h2><i class="fa-solid fa-house"></i> Dashboard</h2>
+    <p>Welcome back, Aling Nena (Owner)</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-tile-sari"><i class="fa-solid fa-peso-sign"></i><h3>₱2,450.00</h3><p>Today's Sales</p></div>
+    <div class="stat-tile-sari t-green"><i class="fa-solid fa-receipt"></i><h3>12</h3><p>Transactions Today</p></div>
+    <div class="stat-tile-sari t-blue"><i class="fa-solid fa-chart-line"></i><h3>₱18,920.00</h3><p>Total Revenue</p></div>
+    <div class="stat-tile-sari t-purple"><i class="fa-solid fa-warehouse"></i><h3>₱8,450.00</h3><p>Stock Value (Cost)</p></div>
+    <div class="stat-tile-sari t-purple"><i class="fa-solid fa-tag"></i><h3>₱12,300.00</h3><p>Stock Value (Retail)</p></div>
+    <div class="stat-tile-sari t-red"><i class="fa-solid fa-triangle-exclamation"></i><h3>3</h3><p>Stock Alerts</p></div>
+    <div class="stat-tile-sari t-purple"><i class="fa-solid fa-boxes-stacked"></i><h3>15</h3><p>Total Products</p></div>
+    <div class="stat-tile-sari t-red"><i class="fa-solid fa-hand-holding-dollar"></i><h3>₱1,250.00</h3><p>Outstanding Utang</p></div>
+  </div>
+
+  <div class="card-sari">
+    <h4><i class="fa-solid fa-clock-rotate-left"></i> Recent Sales</h4>
+    <div class="tbl-scroll"><table class="sari-table">
+      <thead><tr><th>Date</th><th>Receipt #</th><th>Items</th><th>Cashier</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>2026-11-07 09:12</td><td><b>R260107</b></td><td>3 item(s)</td><td>Aling Nena (Owner)</td><td><b style="color:#dc2626">₱125.00</b></td></tr>
+        <tr><td>2026-11-07 08:45</td><td><b>R260106</b></td><td>5 item(s)</td><td>Mang Tomas (Cashier)</td><td><b style="color:#dc2626">₱310.00</b></td></tr>
+        <tr><td>2026-11-06 17:20</td><td><b>R260105</b></td><td>2 item(s)</td><td>Mang Tomas (Cashier)</td><td><b style="color:#dc2626">₱75.00</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="card-sari">
+    <h4><i class="fa-solid fa-triangle-exclamation" style="color:#dc2626"></i> Stock Alerts</h4>
+    <div class="tbl-scroll"><table class="sari-table">
+      <thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>🍪 <b>Rebisco Crackers</b></td><td>Snacks</td><td>3 pc</td><td><span class="stock-pill stock-low">Low Stock</span></td></tr>
+        <tr><td>🧴 <b>Alcohol 70% 250ml</b></td><td>Personal Care</td><td>8 bottle</td><td><span class="stock-pill stock-low">Low Stock</span></td></tr>
+        <tr><td>🥛 <b>Bear Brand 300g</b></td><td>Drinks</td><td>12 can</td><td><span class="stock-pill stock-low">Low Stock</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="dashboard.html" class="active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <a href="pos.html"><i class="fa-solid fa-cash-register"></i><span>POS</span></a>
+  <a href="products.html"><i class="fa-solid fa-boxes-stacked"></i><span>Products</span></a>
+  <a href="categories.html"><i class="fa-solid fa-tags"></i><span>Categories</span></a>
+  <a href="sales.html"><i class="fa-solid fa-receipt"></i><span>Sales</span></a>
+  <a href="reports.html"><i class="fa-solid fa-chart-simple"></i><span>Reports</span></a>
+  <a href="utang.html"><i class="fa-solid fa-hand-holding-dollar"></i><span>Utang</span></a>
+  <a href="stocklog.html"><i class="fa-solid fa-truck-fast"></i><span>Stock Log</span></a>
+  <a href="users.html"><i class="fa-solid fa-users"></i><span>Users</span></a>
+  <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+  <a href="index.html"><i class="fa-solid fa-power-off"></i><span>Logout</span></a>
+</nav>
+
+</body>
+</html>
